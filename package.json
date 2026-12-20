@@ -1,0 +1,16 @@
+{
+  "name": "dynamic-splats",
+  "version": "1.0.0",
+  "description": "Procedural WebGPU Gaussian splats with animated spherical harmonics",
+  "scripts": {
+    "test": "node smoke.cjs",
+    "dev": "vite --port 5177 --strictPort",
+    "build": "vite build"
+  },
+  "type": "module",
+  "dependencies": {
+    "fflate": "^0.8.2",
+    "playwright-core": "1.58.2",
+    "vite": "7.3.1"
+  }
+}

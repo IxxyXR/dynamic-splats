@@ -1,0 +1,11 @@
+*.log
+*.png
+node_modules/
+dist/
+.env*
+*.local
+/check.cjs
+/cdcheck.cjs
+/warpcheck.cjs
+/shapes.cjs
+/flow.wgsl

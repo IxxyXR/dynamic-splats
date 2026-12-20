@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Flux / Prism CD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05070e;color:#eaf6ff;font:14px system-ui}
+canvas{display:block;touch-action:none;width:100vw;height:100dvh}
+aside,footer{position:fixed;left:4vw;right:4vw;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+aside{top:4vh}footer{bottom:4vh}b{font-size:21px;letter-spacing:5px}
+small,output{font:12px monospace;color:#8de6da}output{margin-left:auto}
+select,button{color:inherit;background:#101625;border:1px solid #30394c;padding:9px 12px;border-radius:9px;cursor:pointer}
+button[aria-pressed=true]{background:#103337;color:#86ffde;border-color:#26675c}
+input{accent-color:#77e6cc;vertical-align:middle;width:90px}label{color:#c1cedc}
+@media(max-width:1100px){small{display:none}footer{gap:7px}input{width:72px}}@media(max-width:700px){small{display:none}aside,footer{gap:6px}button,select{padding:7px}output{width:100%}}
+</style>
+<canvas></canvas><aside><b>FLUX</b><select id="scene" aria-label="Scene"><option>Iridescent shoal</option><option>Braided torus</option><option selected>Prism CD</option></select>
+<output>Starting WebGPU…</output></aside>
+<footer><button id="orbit" aria-pressed="true">Orbit · on</button><button id="motion" aria-pressed="false">Geometry · frozen</button>
+<button id="sh" aria-pressed="true">SH · moving</button>
+<label>Speed <input type=range min=0 max=3 step=.05 value=1></label>
+<label id="effect"><span>SH strength</span> <input type=range min=0 max=1 step=.01 value=1></label>
+<select id="count" aria-label="Splat count"><option value="25000">25k</option><option value="100000">100k</option><option selected value="250000">250k</option><option value="500000">500k</option><option value="1000000">1M</option></select>
+<small>Drag to orbit · Scroll to zoom</small></footer>
+<style>
+details{position:fixed;right:3vw;top:14vh;background:#0b1120ef;border:1px solid #2a364b;border-radius:14px;padding:13px;width:202px;max-height:64vh;overflow:auto}
+summary{cursor:pointer;color:#90eada;font-weight:600}
+[hidden]{display:none!important}details label,details select{display:block;width:100%;margin-top:13px}
+details input[type=range]{width:100%;margin:7px 0 0}
+details em{float:right;font:12px monospace;color:#88e7d6}
+details hr{border:0;border-top:1px solid #304055;margin:16px 0}
+@media(max-width:1000px){details:not([open]){width:auto}}
+</style>
+<details id="panel"><summary>Shape &amp; noise</summary>
+<select id="shape" aria-label="Deformation"><option>Ripple</option><option>Cylinder</option><option>Sphere</option><option selected>Saddle</option><option>Twist</option></select>
+<label>Warp amount <em></em><input id="amount" type="range" min="0" max="100" value="0"></label>
+<hr>
+<select id="noise" aria-label="Noise mode"><option>Coherent noise</option><option>Random scatter</option></select>
+<label>Noise amount <em></em><input id="strength" type="range" min="0" max="100" value="0"></label>
+<label>Frequency <em></em><input id="freq" type="range" min="1" max="24" value="6"></label>
+<label>Noise speed <em></em><input id="rate" type="range" min="0" max="3" step="0.1" value="1"></label>
+</details><script type=module src="/main.js"></script></html>
