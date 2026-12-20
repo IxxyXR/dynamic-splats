@@ -2,6 +2,10 @@
 
 Flux is a browser experiment in procedural Gaussian splatting, animated surfaces and view-dependent colour. It uses PlayCanvas 2.25.0 and WebGPU. No captured splat data is required.
 
+## Live demo
+
+[Open Flux on GitHub Pages](https://ixxyxr.github.io/dynamic-splats/). Each push to main triggers a production build and deployment through GitHub Actions.
+
 ## Run locally
 
 Use Node.js 22.12+ and a WebGPU-capable browser such as Chrome or Edge. From the directory where you want both checkouts, run
